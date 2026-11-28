@@ -222,3 +222,27 @@ dialog.viewer img{padding:0;background:#fff;cursor:default;max-height:72vh;borde
 .nv.prev{left:8px}.nv.next{right:8px}
 .nv[hidden]{display:none}
 .card .thumb{height:auto;aspect-ratio:3/4;background:#fff;border:1px solid var(--l)}
+/* v5: todas las imágenes del marco en 4:5; en celular los ejemplos bajan después de las opciones */
+.pdp .thumb{aspect-ratio:4/5}
+.pdp .thumb img{padding:6px}
+.zoom.info .thumb img{padding:0}
+.card .thumb{aspect-ratio:4/5}
+@media(max-width:859px){
+.pdp{grid-template-areas:"head" "zoom" "vw" "cfgw" "exs" "buy"}
+.pdp .gal{display:contents}
+.pdp .zoom{grid-area:zoom}
+.pdp .vw{grid-area:vw;margin-top:-12px}
+.pdp .exs{grid-area:exs;margin-top:0}
+}
+/* tabla comparativa en celular: sin desplazamiento lateral, una tarjeta por criterio */
+@media(max-width:700px){
+.tw{overflow:visible;border:0;background:none;border-radius:0}
+.tw table{min-width:0;display:block}
+.tw thead{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tw tbody{display:block}
+.tw tr{display:block;background:#fff;border:1px solid var(--l);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.tw tbody th{display:block;background:var(--g);color:#fff;padding:10px 14px;border:0;font:700 .92rem 'Plus Jakarta Sans',sans-serif}
+.tw td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 14px;border-bottom:1px solid var(--l);text-align:right;font-size:.9rem}
+.tw td:last-child{border-bottom:0}
+.tw td::before{content:attr(data-label);flex:0 0 42%;text-align:left;font-weight:600;color:var(--g)}
+}
