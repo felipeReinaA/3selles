@@ -246,3 +246,31 @@ dialog.viewer img{padding:0;background:#fff;cursor:default;max-height:72vh;borde
 .tw td:last-child{border-bottom:0}
 .tw td::before{content:attr(data-label);flex:0 0 42%;text-align:left;font-weight:600;color:var(--g)}
 }
+/* hero v8: foco de luz, etiquetas de vidrio, jerarquía de botones */
+.hero{background:#14291e radial-gradient(circle at 75% 50%,#264f3b 0%,#14291e 100%);padding:72px 0}
+.hero h1{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;max-width:17em}
+.hero p{max-width:50ch}
+.hero .btns{align-items:center;gap:14px}
+.hero .btn-a{box-shadow:0 8px 20px rgba(200,90,50,.35)}
+.hero .btn-a:hover{box-shadow:0 12px 26px rgba(200,90,50,.45)}
+.hero .btn-g{background:rgba(255,255,255,.1);border-color:transparent;color:#fff;box-shadow:none}
+.hero .btn-g svg{width:18px;height:18px;flex:none}
+.hero .btn-g:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.hero-media{position:relative}
+.hero-img{aspect-ratio:1200/896;border-radius:16px;background:#14291e;box-shadow:0 24px 50px -16px rgba(0,0,0,.55)}
+.hero-img img{display:block;width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;z-index:2;margin:0;max-width:calc(100% - 28px);padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.18);color:var(--gd);line-height:1.2;display:flex;flex-direction:column}
+.chip small{font:500 .72rem Inter,sans-serif;color:#3b4a42}
+.chip strong{font:800 .95rem 'Plus Jakarta Sans',sans-serif;color:var(--gd)}
+.chip-a{top:14px;left:14px}
+.chip-b{right:14px;bottom:14px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.chip{background:rgba(255,255,255,.92)}}
+.trust ul{grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.trust ul{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.hero{padding:48px 0}}
+/* etiquetas montadas sobre el borde para no tapar las bolsas; botones del hero a todo el ancho en celular */
+.chip-a{top:-14px;left:16px}
+.chip-b{right:16px;bottom:-16px}
+.hero-media{margin-top:6px;margin-bottom:10px}
+@media(max-width:520px){.hero .btns{flex-direction:column;align-items:stretch}.hero .btns .btn{justify-content:center}}
+@media(max-width:700px){.chip-b{bottom:-26px}.hero-media{margin-bottom:32px}}
