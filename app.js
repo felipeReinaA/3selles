@@ -160,6 +160,7 @@ if (all.length) {
   });
 }
 
+if (im.complete && im.naturalWidth) { im.hidden = false; sv.style.display = "none"; hint.hidden = false; }
 im.addEventListener("load", function () { im.hidden = false; sv.style.display = "none"; hint.hidden = false; });
 im.addEventListener("error", function () {
   im.hidden = true; sv.style.display = ""; hint.hidden = true;
@@ -179,9 +180,6 @@ function upd() {
   pp.querySelector(".pv").textContent = money(t);
   pp.querySelector(".pl2").textContent = v ? "Tu selección" : "Bolsa básica";
   pp.querySelector(".stx").textContent = s[0] + " · " + col + (v ? " · con válvula" : " · sin válvula");
-  pp.querySelector("meta[itemprop=price]").setAttribute("content", t);
-  pp.querySelector("meta[itemprop=color]").setAttribute("content", col);
-  pp.querySelector("meta[itemprop=size]").setAttribute("content", s[0]);
   th.style.color = C[col][1];
 
   var src, alt;

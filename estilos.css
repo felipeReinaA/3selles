@@ -306,3 +306,4 @@ header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backd
 .hero-media{margin:30px 8px 34px}
 @media(max-width:700px){.chip-a{top:-24px;left:-2px}.chip-b{right:-2px;bottom:-22px}.hero-media{margin:30px 6px 40px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.chip{background:rgba(20,41,30,.6)}}
+@media(max-width:700px){.chip-b{right:auto;left:-2px}}
