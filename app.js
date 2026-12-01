@@ -198,7 +198,7 @@ function upd() {
     src = "imag/" + d.f + "-Ficha.webp";
     alt = "Ficha del producto: " + d.n + ", características y colores disponibles";
   } else {
-    src = "imag/" + d.f + "-" + CF[col] + (v ? "_valvula" : "") + ".webp";
+    src = "imag/" + d.f + "-" + CF[col] + (v ? "_valvula" : "") + ".webp?v=2";
     alt = d.n + " color " + col.toLowerCase() + (v ? " con válvula desgasificadora" : "");
   }
   zb.classList.toggle("info", mode === "info");
