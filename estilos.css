@@ -320,3 +320,11 @@ header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backd
 /* v13 */
 .vnote{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(27,59,43,.06);font-size:.88rem;line-height:1.45;color:#374151}
 .vnote strong{display:block;color:var(--g);margin-bottom:2px}
+/* v14: imagen del hero más grande en escritorio (alineada con el encabezado) */
+@media(min-width:960px){
+.hero .grid{grid-template-columns:.8fr 1.2fr;gap:44px}
+.hero h1{font-size:clamp(2rem,3.5vw,3.1rem)}
+.hero-media{margin:30px 0 34px 8px}
+}
+@media(min-width:1240px){.hero-media{margin-right:-56px}}
+@media(min-width:960px){.hero .btns{gap:10px}.hero .btns .btn{padding:13px 16px;font-size:.92rem}}
