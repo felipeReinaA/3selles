@@ -22,6 +22,17 @@ document.querySelectorAll("[data-wa]").forEach(function (a) {
   a.href = wa(a.getAttribute("data-wa") || "Hola, quiero cotizar bolsas para café");
   a.target = "_blank";
   a.rel = "noopener noreferrer";
+  a.addEventListener("click", function () {
+    var pd = document.querySelector("[data-prod]"), st = document.querySelector(".stx");
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "whatsapp_click",
+      wa_location: a.closest("header") ? "encabezado" : a.closest(".hero") ? "hero" : a.closest(".buy") ? "ficha" : a.closest(".cta") ? "cierre" : a.closest("footer") ? "pie" : "seccion",
+      page_path: location.pathname,
+      product: pd ? pd.getAttribute("data-prod") : "",
+      selection: st ? st.textContent : ""
+    });
+  });
 });
 
 /* Miniaturas del catálogo: si la foto no existe, queda la bolsa dibujada */

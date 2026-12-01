@@ -1,0 +1,14 @@
+# 3SELLES
+
+> 3SELLES vende bolsas para café en Colombia desde 100 unidades: Doy Pack, 4PRO y Flow Pack, genéricas o personalizadas con serigrafía o impresión digital, con envío a toda Colombia.
+
+Precios por unidad desde 100 bolsas, sin IVA. La válvula desgasificadora es opcional (+$180 por unidad) en los tres formatos. El zipper resellable viene incluido solo en la Doy Pack. La serigrafía y la impresión digital se cotizan según el diseño; la impresión digital se recomienda desde 500 unidades.
+
+## Productos
+- [Bolsa Flow Pack](https://felipereinaa.github.io/3selles/flow-pack.html): bolsa plana con sello de aleta, 250 y 500 g, desde $1.000. No se para sola.
+- [Bolsa Doy Pack](https://felipereinaa.github.io/3selles/doy-pack.html): bolsa stand-up con zipper incluido, 250 y 500 g, desde $1.000.
+- [Bolsa 4PRO](https://felipereinaa.github.io/3selles/4pro.html): fuelle cuádruple y base plana, 250, 500 y 1000 g, desde $1.100.
+
+## Más información
+- [Inicio, comparativa e industrias](https://felipereinaa.github.io/3selles/)
+- [Precios en texto plano](https://felipereinaa.github.io/3selles/precios.md)
