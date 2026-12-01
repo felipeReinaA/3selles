@@ -328,3 +328,11 @@ header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backd
 }
 @media(min-width:1240px){.hero-media{margin-right:-56px}}
 @media(min-width:960px){.hero .btns{gap:10px}.hero .btns .btn{padding:13px 16px;font-size:.92rem}}
+/* v15: etiquetas del hero proporcionales a la imagen en escritorio */
+@media(min-width:960px){
+.chip{padding:9px 16px;border-radius:12px}
+.chip small{font-size:.8rem}
+.chip strong{font-size:1.02rem}
+.chip-a{top:-26px;left:-10px}
+.chip-b{bottom:-24px;right:-10px}
+}
