@@ -158,7 +158,7 @@ stage.appendChild(tag);
 var infoBad = false, colors = d.c.split(","), short = d.n.replace(/^Bolsa /, "");
 function slides() {
   var s = [];
-  if (!infoBad) s.push({k: "i", src: "imag/" + d.f + "-Ficha.webp" + (d.f === "4PRO" ? "" : "?v=3"), alt: "Ficha del producto: " + d.n + ", características y colores disponibles", cap: "Ficha del producto"});
+  if (!infoBad) s.push({k: "i", src: "imag/" + d.f + "-Ficha.webp" + "?v=3", alt: "Ficha del producto: " + d.n + ", características y colores disponibles", cap: "Ficha del producto"});
   [false, true].forEach(function (v) {
     colors.forEach(function (c) {
       s.push({k: "b", c: c, v: v, src: "imag/" + d.f + "-" + CF[c] + (v ? "_valvula" : "") + ".webp?v=2", alt: d.n + " color " + c.toLowerCase() + (v ? " con válvula desgasificadora" : ""), cap: short + " · " + c + (v ? " + válvula" : "")});
