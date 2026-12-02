@@ -336,3 +336,10 @@ header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backd
 .chip-a{top:-26px;left:-10px}
 .chip-b{bottom:-24px;right:-10px}
 }
+/* v16: carrusel en la imagen principal (flechas, deslizar y etiqueta de cristal) */
+.stage{position:relative;touch-action:pan-y}
+.pdp .stage{grid-area:zoom}
+.tag{position:absolute;left:10px;top:10px;z-index:3;max-width:calc(100% - 70px);margin:0;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55);font:600 .75rem Inter,sans-serif;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.gn{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin-top:-20px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--g);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:all .3s ease}
+.gn:hover{background:var(--a);border-color:var(--a);color:#fff}
+.gprev{left:8px}.gnext{right:8px}

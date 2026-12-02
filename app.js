@@ -106,18 +106,21 @@ prev.className = "nv prev"; next.className = "nv next"; cap.className = "cap";
 prev.setAttribute("aria-label", "Ejemplo anterior"); next.setAttribute("aria-label", "Ejemplo siguiente");
 prev.textContent = "‹"; next.textContent = "›";
 dlg.appendChild(prev); dlg.appendChild(next); dlg.appendChild(cap);
-var list = [], idx = 0, single = true, sx = null;
+var list = [], idx = 0, single = true, sx = null, cb = null;
 function showV(n) {
   idx = (n + list.length) % list.length;
   var e = list[idx];
   di.src = e.src; di.alt = e.alt; cap.textContent = e.cap;
+  if (cb) cb(idx);
 }
-function openV(items, start) {
+function openV(items, start, fn) {
   list = items;
+  cb = null;
   single = items.length < 2;
   dlg.classList.toggle("viewer", !single);
   prev.hidden = next.hidden = cap.hidden = single;
   showV(start);
+  cb = fn || null;
   if (!dlg.open) dlg.showModal();
 }
 prev.addEventListener("click", function (e) { e.stopPropagation(); showV(idx - 1); });
@@ -137,9 +140,73 @@ dlg.addEventListener("touchend", function (e) {
   sx = null;
   if (Math.abs(dx) > 45) showV(idx + (dx < 0 ? 1 : -1));
 }, {passive: true});
+/* Carrusel de la imagen principal: ficha, colores sin válvula y colores con válvula */
+var stage = document.createElement("div");
+stage.className = "stage";
+zb.parentNode.insertBefore(stage, zb);
+stage.appendChild(zb);
+function mk(cls, txt, lab) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = cls; b.textContent = txt; b.setAttribute("aria-label", lab);
+  stage.appendChild(b);
+  return b;
+}
+var gp = mk("gn gprev", "‹", "Foto anterior"), gx = mk("gn gnext", "›", "Foto siguiente");
+var tag = document.createElement("p");
+tag.className = "tag"; tag.setAttribute("aria-live", "polite");
+stage.appendChild(tag);
+var infoBad = false, colors = d.c.split(","), short = d.n.replace(/^Bolsa /, "");
+function slides() {
+  var s = [];
+  if (!infoBad) s.push({k: "i", src: "imag/" + d.f + "-Ficha.webp", alt: "Ficha del producto: " + d.n + ", características y colores disponibles", cap: "Ficha del producto"});
+  [false, true].forEach(function (v) {
+    colors.forEach(function (c) {
+      s.push({k: "b", c: c, v: v, src: "imag/" + d.f + "-" + CF[c] + (v ? "_valvula" : "") + ".webp?v=2", alt: d.n + " color " + c.toLowerCase() + (v ? " con válvula desgasificadora" : ""), cap: short + " · " + c + (v ? " + válvula" : "")});
+    });
+  });
+  return s;
+}
+function curIdx(s) {
+  if (mode === "info" && !infoBad) return 0;
+  var col = pp.querySelector('input[name="c"]:checked').value, v = pp.querySelector(".vl").checked;
+  for (var i = 0; i < s.length; i++) if (s[i].k === "b" && s[i].c === col && s[i].v === v) return i;
+  return 0;
+}
+function go(n) {
+  var s = slides(), e;
+  n = (n % s.length + s.length) % s.length;
+  e = s[n];
+  if (e.k === "i") mode = "info";
+  else {
+    mode = "bag";
+    pp.querySelector('input[name="c"][value="' + e.c + '"]').checked = true;
+    pp.querySelector(".vl").checked = e.v;
+  }
+  upd();
+}
+function step(n) { go(curIdx(slides()) + n); }
+gp.addEventListener("click", function () { step(-1); });
+gx.addEventListener("click", function () { step(1); });
+var tx = null, ty = null, swiped = false;
+stage.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+stage.addEventListener("touchend", function (e) {
+  if (tx === null) return;
+  var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  tx = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    swiped = true;
+    setTimeout(function () { swiped = false; }, 400);
+    step(dx < 0 ? 1 : -1);
+  }
+}, {passive: true});
+zb.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
 zb.addEventListener("click", function () {
-  if (im.hidden || !im.getAttribute("src")) return;
-  openV([{src: im.src, alt: im.alt, cap: ""}], 0);
+  if (swiped || im.hidden || !im.getAttribute("src")) return;
+  var s = slides();
+  openV(s, curIdx(s), go);
 });
 
 /* Ejemplos de personalización: todos visibles; al tocar se abre el visor */
@@ -176,6 +243,7 @@ im.addEventListener("load", function () { im.hidden = false; sv.style.display = 
 im.addEventListener("error", function () {
   im.hidden = true; sv.style.display = ""; hint.hidden = true;
   if (mode === "info") {
+    infoBad = true;
     vw.querySelector('[data-v="info"]').hidden = true;
     mode = "bag";
     upd();
@@ -193,18 +261,13 @@ function upd() {
   pp.querySelector(".stx").textContent = s[0] + " · " + col + (v ? " · con válvula" : " · sin válvula");
   th.style.color = C[col][1];
 
-  var src, alt;
-  if (mode === "info") {
-    src = "imag/" + d.f + "-Ficha.webp";
-    alt = "Ficha del producto: " + d.n + ", características y colores disponibles";
-  } else {
-    src = "imag/" + d.f + "-" + CF[col] + (v ? "_valvula" : "") + ".webp?v=2";
-    alt = d.n + " color " + col.toLowerCase() + (v ? " con válvula desgasificadora" : "");
-  }
-  zb.classList.toggle("info", mode === "info");
+  var S = slides(), ci = curIdx(S), e = S[ci], src = e.src, alt = e.alt;
+  zb.classList.toggle("info", e.k === "i");
+  tag.textContent = e.cap;
   vw.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === mode ? "true" : "false"); });
   im.alt = alt;
-  if (im.getAttribute("src") !== src) { im.hidden = true; sv.style.display = ""; hint.hidden = true; im.src = src; }
+  if (im.getAttribute("src") !== src) im.src = src;
+  [S[(ci + 1) % S.length], S[(ci - 1 + S.length) % S.length]].forEach(function (n) { new Image().src = n.src; });
 
   pp.querySelector("[data-wa]").href = wa("Hola, quiero cotizar: " + d.n + " de " + s[0] + ", color " + col.toLowerCase() + (v ? ", con válvula" : ", sin válvula") + (d.z ? " (zipper incluido)" : "") + ". Impresión: " + pr.toLowerCase() + ". Precio de referencia de la bolsa genérica: " + money(t) + " COP por unidad desde 100 bolsas. ¿Me ayudan con la cotización?");
 }
