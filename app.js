@@ -158,7 +158,7 @@ stage.appendChild(tag);
 var infoBad = false, colors = d.c.split(","), short = d.n.replace(/^Bolsa /, "");
 function slides() {
   var s = [];
-  if (!infoBad) s.push({k: "i", src: "imag/" + d.f + "-Ficha.webp", alt: "Ficha del producto: " + d.n + ", características y colores disponibles", cap: "Ficha del producto"});
+  if (!infoBad) s.push({k: "i", src: "imag/" + d.f + "-Ficha.webp" + (d.f === "4PRO" ? "" : "?v=3"), alt: "Ficha del producto: " + d.n + ", características y colores disponibles", cap: "Ficha del producto"});
   [false, true].forEach(function (v) {
     colors.forEach(function (c) {
       s.push({k: "b", c: c, v: v, src: "imag/" + d.f + "-" + CF[c] + (v ? "_valvula" : "") + ".webp?v=2", alt: d.n + " color " + c.toLowerCase() + (v ? " con válvula desgasificadora" : ""), cap: short + " · " + c + (v ? " + válvula" : "")});
@@ -265,6 +265,7 @@ function upd() {
   zb.classList.toggle("info", e.k === "i");
   tag.textContent = e.cap;
   tag.hidden = e.k === "i";
+  stage.classList.toggle("fi", e.k === "i");
   vw.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === mode ? "true" : "false"); });
   im.alt = alt;
   if (im.getAttribute("src") !== src) im.src = src;
