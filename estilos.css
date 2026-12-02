@@ -347,6 +347,6 @@ header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backd
 .tag[hidden]{display:none}
 .tag,.gn{background:rgba(27,59,43,.55);border:1px solid rgba(255,255,255,.7);color:#fff;box-shadow:0 2px 10px rgba(27,59,43,.25)}
 .gn:hover{background:var(--a);border-color:#fff}
-/* v18: en la ficha las flechas suben a las esquinas para no tapar el texto */
-.stage.fi .gn{top:10px;margin-top:0;width:34px;height:34px;font-size:1.3rem}
-.stage.fi .gprev{left:10px}.stage.fi .gnext{right:10px}
+/* v18: flechas más pequeñas y pegadas al borde, centradas, para no tapar texto de las fichas */
+.gn{width:30px;height:30px;margin-top:-15px;font-size:1.2rem}
+.gprev{left:3px}.gnext{right:3px}
