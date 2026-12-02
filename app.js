@@ -264,6 +264,7 @@ function upd() {
   var S = slides(), ci = curIdx(S), e = S[ci], src = e.src, alt = e.alt;
   zb.classList.toggle("info", e.k === "i");
   tag.textContent = e.cap;
+  tag.hidden = e.k === "i";
   vw.querySelectorAll("[data-v]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === mode ? "true" : "false"); });
   im.alt = alt;
   if (im.getAttribute("src") !== src) im.src = src;

@@ -343,3 +343,7 @@ header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px);backd
 .gn{position:absolute;top:50%;z-index:3;width:40px;height:40px;margin-top:-20px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--g);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:all .3s ease}
 .gn:hover{background:var(--a);border-color:var(--a);color:#fff}
 .gprev{left:8px}.gnext{right:8px}
+/* v17: cristal tintado de verde con borde, visible también sobre fondo blanco */
+.tag[hidden]{display:none}
+.tag,.gn{background:rgba(27,59,43,.55);border:1px solid rgba(255,255,255,.7);color:#fff;box-shadow:0 2px 10px rgba(27,59,43,.25)}
+.gn:hover{background:var(--a);border-color:#fff}
